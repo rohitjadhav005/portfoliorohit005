@@ -2,8 +2,9 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import geoletImg from "../assets/geolet.png";
 import vitalityImg from "../assets/vitality.png";
+import { MagicBentoEffect } from "./MagicBento";
 
-const Projects = () => {
+const Projects = ({ isDark }: { isDark: boolean }) => {
   const containerRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -54,7 +55,8 @@ const Projects = () => {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
             >
-              <div className="rounded-[16px] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] bg-white/50 dark:bg-[#111]">
+              <div className="relative rounded-[16px] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] bg-white/50 dark:bg-[#111]">
+                <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfff" : "#287bb8"} />
                 <a href="https://github.com/rohitjadhav005/GeoLet" target="_blank" rel="noreferrer" className="block relative overflow-hidden aspect-video" aria-label="View GeoLet Project">
                   <img src={geoletImg} alt="GeoLet Dashboard" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" />
                 </a>
@@ -73,7 +75,8 @@ const Projects = () => {
                 <p className="text-gray-900 dark:text-white font-mono text-xs font-semibold tracking-wider uppercase mb-3 block">Featured Project</p>
                 <h3 className="text-3xl md:text-4xl font-bold font-outfit mb-6 text-gray-900 dark:text-white">GeoLet</h3>
                 
-                <div className="bg-white/95 dark:bg-[#111111]/95 md:bg-white/90 md:dark:bg-[#111111]/90 backdrop-blur-sm md:backdrop-blur-md p-6 md:p-8 rounded-[16px] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] mb-6 text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed">
+                <div className="relative bg-white/95 dark:bg-[#111111]/95 md:bg-white/90 md:dark:bg-[#111111]/90 backdrop-blur-sm md:backdrop-blur-md p-6 md:p-8 rounded-[16px] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] mb-6 text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed">
+                  <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfff" : "#287bb8"} />
                   A modern, real-time geopolitical dashboard designed to monitor
                   global energy supplies, pipeline statuses, geopolitical conflicts, and market pricing.
                 </div>
@@ -105,7 +108,8 @@ const Projects = () => {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
             >
-              <div className="rounded-[16px] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] bg-white/50 dark:bg-[#111]">
+              <div className="relative rounded-[16px] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] bg-white/50 dark:bg-[#111]">
+                <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfff" : "#287bb8"} />
                 <a href="https://github.com/rohitjadhav005/Vitality-AI" target="_blank" rel="noreferrer" className="block relative overflow-hidden aspect-video" aria-label="View Vitality-AI Project">
                   <img src={vitalityImg} alt="Vitality-AI Dashboard" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" />
                 </a>
@@ -124,7 +128,8 @@ const Projects = () => {
                 <p className="text-gray-900 dark:text-white font-mono text-xs font-semibold tracking-wider uppercase mb-3 block">Featured Project</p>
                 <h3 className="text-3xl md:text-4xl font-bold font-outfit mb-6 text-gray-900 dark:text-white">Vitality-AI</h3>
                 
-                <div className="bg-white/95 dark:bg-[#111111]/95 md:bg-white/90 md:dark:bg-[#111111]/90 backdrop-blur-sm md:backdrop-blur-md p-6 md:p-8 rounded-[16px] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] mb-6 text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed md:text-right text-left">
+                <div className="relative bg-white/95 dark:bg-[#111111]/95 md:bg-white/90 md:dark:bg-[#111111]/90 backdrop-blur-sm md:backdrop-blur-md p-6 md:p-8 rounded-[16px] border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(255,255,255,0.05)] mb-6 text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed md:text-right text-left">
+                  <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfff" : "#287bb8"} />
                   AI-powered health analytics that predicts your energy and
                   productivity — so you can always be at your best.
                 </div>
