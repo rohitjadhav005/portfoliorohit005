@@ -1,7 +1,7 @@
 const HeroIllustration = () => {
   return (
             <svg
-              className="w-full h-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+              className="w-full h-full drop-shadow-[0_12px_36px_rgba(0,0,0,0.16)]"
               viewBox="0 0 580 480"
               xmlns="http://www.w3.org/2000/svg"
               style={{
