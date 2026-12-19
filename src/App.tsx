@@ -139,7 +139,7 @@ function App() {
       <Cursor isDark={isDark} />
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
       <main>
-        <Hero />
+        <Hero isDark={isDark} />
         <About isDark={isDark} />
         <Projects isDark={isDark} />
         <Expertise isDark={isDark} />
