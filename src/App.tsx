@@ -122,6 +122,11 @@ function App() {
   const palette = isDark ? backgroundPalettes.dark : backgroundPalettes.light;
   const backgroundColor = palette[activeSection % palette.length];
 
+  useEffect(() => {
+    document.documentElement.style.backgroundColor = backgroundColor;
+    document.body.style.backgroundColor = backgroundColor;
+  }, [backgroundColor]);
+
   return (
     <motion.div
       className={`text-gray-900 dark:text-white min-h-screen font-body max-w-[100vw] overflow-x-clip ${loading ? "h-screen overflow-hidden" : ""}`}
