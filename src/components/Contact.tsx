@@ -1,14 +1,14 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 import { PaperPlaneTilt, X, GithubLogo, LinkedinLogo, CheckCircle, Envelope } from "@phosphor-icons/react";
+import FoldSend from "./FoldSend";
 
-const Contact = () => {
-  const [buttonText, setButtonText] = useState("Send Message");
+const Contact = ({ isDark }: { isDark: boolean }) => {
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [isSubmitHovered, setIsSubmitHovered] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
   const [displayText, setDisplayText] = useState("");
@@ -28,41 +28,22 @@ const Contact = () => {
     }
   }, [isInView]);
 
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setButtonText("Sending...");
+  const sendMessage = async () => {
+    const form = formRef.current;
+    if (!form) throw new Error("The contact form is unavailable.");
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     formData.append("access_key", "59dd9fbd-5732-456b-bff3-8b012fc6d947");
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          Accept: "application/json"
-        },
-        body: formData
-      });
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: formData
+    });
+    const data = await response.json();
 
-      const data = await response.json();
-
-      if (data.success) {
-        setIsSuccess(true);
-        setButtonText("Send Message");
-        event.currentTarget.reset();
-      } else {
-        console.error("Web3Forms error:", data);
-        setButtonText("Error sending");
-        setTimeout(() => {
-          setButtonText("Send Message");
-        }, 3000);
-      }
-    } catch (error) {
-      console.error("Fetch error:", error);
-      setButtonText("Error sending");
-      setTimeout(() => {
-        setButtonText("Send Message");
-      }, 3000);
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Web3Forms could not send your message.");
     }
   };
 
@@ -159,7 +140,7 @@ const Contact = () => {
                     </button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={onSubmit} className="flex flex-col gap-5 md:gap-6 mt-4 md:mt-0">
+                  <form ref={formRef} onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-5 md:gap-6 mt-4 md:mt-0">
                     <div className="flex flex-col md:flex-row gap-5 md:gap-6">
                       <div className="flex-1">
                         <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-2 font-outfit">Your Name</label>
@@ -174,23 +155,38 @@ const Contact = () => {
                       <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-2 font-outfit">Message</label>
                       <textarea id="message" name="message" required rows={4} placeholder="Tell me about your project..." className="w-full bg-white/60 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 rounded-xl px-5 py-4 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600 focus:outline-none focus:border-black/30 dark:focus:border-white/30 focus:ring-1 focus:ring-black/30 dark:focus:ring-white/30 transition-all resize-none"></textarea>
                     </div>
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onMouseEnter={() => setIsSubmitHovered(true)}
-                      onMouseLeave={() => setIsSubmitHovered(false)}
-                      type="submit"
-                      className="mt-2 w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold font-outfit text-lg py-4 rounded-xl hover:shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all flex items-center justify-center gap-3 cursor-pointer"
-                    >
-                      <motion.div
-                        animate={isSubmitHovered ? { x: 3, y: -3, rotate: 12 } : { x: 0, y: 0, rotate: 0 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="flex items-center justify-center shrink-0"
-                      >
-                        <PaperPlaneTilt weight="bold" className="text-xl" />
-                      </motion.div>
-                      {buttonText}
-                    </motion.button>
+                    <div className="mt-2 flex justify-center">
+                      <FoldSend
+                        onBeforeSend={() => {
+                          const form = formRef.current;
+                          if (!form) return false;
+                          if (form.checkValidity()) return true;
+                          form.reportValidity();
+                          return false;
+                        }}
+                        onSend={sendMessage}
+                        onSuccess={() => {
+                          formRef.current?.reset();
+                          setIsSuccess(true);
+                        }}
+                        onError={(error) => console.error("Web3Forms error:", error)}
+                        label="Send Message"
+                        pendingLabel="Sending"
+                        successLabel="Sent"
+                        retryLabel="Try again"
+                        background={isDark ? "#fafafa" : "#111827"}
+                        color={isDark ? "#111827" : "#fafafa"}
+                        successColor="#8cd8b6"
+                        errorColor="#f29b91"
+                        width={280}
+                        height={60}
+                        radius={30}
+                        foldDuration={480}
+                        flightDuration={570}
+                        resetDelay={1700}
+                        disabled={false}
+                      />
+                    </div>
                   </form>
                 )}
               </div>

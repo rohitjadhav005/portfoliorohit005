@@ -103,7 +103,7 @@ function App() {
         <About />
         <Projects />
         <Expertise />
-        <Contact />
+        <Contact isDark={isDark} />
       </main>
     </div>
   );

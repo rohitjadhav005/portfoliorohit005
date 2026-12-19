@@ -32,6 +32,12 @@
     scroll-padding-top: 80px;
     cursor: none;
     overscroll-behavior-y: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
   }
 
   @media (max-width: 768px) {
