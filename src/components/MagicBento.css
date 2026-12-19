@@ -53,6 +53,16 @@
   --mb-delay: 0ms;
 }
 
+/* The effect layer can decorate an existing card without owning its layout. */
+.magic-bento__card-effects {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 .magic-bento[data-intro] .magic-bento__cell {
   opacity: 0;
   transform: translate3d(0, 16px, 0) scale(0.97);
