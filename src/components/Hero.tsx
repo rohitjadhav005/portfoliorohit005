@@ -20,7 +20,7 @@ const svgVariants: Variants = {
   }
 };
 
-const Hero = ({ fadeColor }: { fadeColor: string }) => {
+const Hero = () => {
 
   return (
     <section id="home" className="min-h-screen flex items-center relative pt-14 md:pt-20 overflow-hidden">
@@ -88,7 +88,13 @@ const Hero = ({ fadeColor }: { fadeColor: string }) => {
 
         <motion.div variants={svgVariants} className="flex-1 w-full max-w-[340px] sm:max-w-[480px] md:max-w-[580px] mx-auto md:mx-0">
           {/* Cartoon Developer Animation SVG */}
-          <div className="relative w-full aspect-[58/48] max-h-[220px] sm:max-h-[300px] md:max-h-none">
+          <div
+            className="relative w-full aspect-[58/48] max-h-[220px] sm:max-h-[300px] md:max-h-none"
+            style={{
+              maskImage: "linear-gradient(to bottom, #000 60%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to bottom, #000 60%, transparent 100%)",
+            }}
+          >
             {/* SVG Content from index.html line 98 to 376 will be placed here.
                 Due to size, I am wrapping it in a dedicated SVG block */}
             <HeroIllustration />
@@ -96,13 +102,6 @@ const Hero = ({ fadeColor }: { fadeColor: string }) => {
         </motion.div>
       </motion.div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 md:h-28"
-        style={{
-          background: `linear-gradient(to bottom, transparent 0%, ${fadeColor} 100%)`,
-        }}
-      />
     </section>
   );
 };
