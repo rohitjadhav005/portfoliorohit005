@@ -20,7 +20,7 @@ const svgVariants: Variants = {
   }
 };
 
-const Hero = ({ isDark }: { isDark: boolean }) => {
+const Hero = ({ fadeColor }: { fadeColor: string }) => {
 
   return (
     <section id="home" className="min-h-screen flex items-center relative pt-14 md:pt-20 overflow-hidden">
@@ -98,9 +98,9 @@ const Hero = ({ isDark }: { isDark: boolean }) => {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 md:h-40"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 md:h-28"
         style={{
-          background: `linear-gradient(to bottom, transparent 0%, ${isDark ? "#101a2b" : "#e7efff"} 100%)`,
+          background: `linear-gradient(to bottom, transparent 0%, ${fadeColor} 100%)`,
         }}
       />
     </section>
