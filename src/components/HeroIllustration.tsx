@@ -1,6 +1,14 @@
 const HeroIllustration = () => {
   return (
-            <svg className="w-full h-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" viewBox="0 0 580 480" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              className="w-full h-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+              viewBox="0 0 580 480"
+              xmlns="http://www.w3.org/2000/svg"
+              style={{
+                maskImage: "radial-gradient(ellipse at center, #000 82%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(ellipse at center, #000 82%, transparent 100%)",
+              }}
+            >
               <defs>
                   <clipPath id="screen-left-clip">
                       <rect x="110" y="94" width="168" height="122" rx="4" />
