@@ -159,7 +159,6 @@ const Contact = ({ isDark }: { isDark: boolean }) => {
                     </div>
                     <div className="mt-2 flex justify-center">
                       <div className="relative flex w-full max-w-[340px] justify-center">
-                        <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfff" : "#287bb8"} spotlightRadius={260} />
                         <div className="relative z-[5]">
                           <FoldSend
                         onBeforeSend={() => {
