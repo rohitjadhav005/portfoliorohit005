@@ -8,7 +8,12 @@ import Expertise from "./components/Expertise";
 import Contact from "./components/Contact";
 import Cursor from "./components/Cursor";
 import Intro from "./components/Intro";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+
+const backgroundPalettes = {
+  light: ["#fff0e5", "#e7efff", "#f0e7ff"],
+  dark: ["#050505", "#101a2b", "#10231f"],
+};
 
 // Augment Window so TypeScript knows about __lenis
 declare global {
@@ -19,6 +24,7 @@ declare global {
 
 function App() {
   const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState(0);
 
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== "undefined") {
@@ -45,6 +51,28 @@ function App() {
       setLoading(false);
     }, 2800);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll("main > section"));
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const sectionInView = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (sectionInView) {
+          const index = sections.indexOf(sectionInView.target as HTMLElement);
+          if (index >= 0) setActiveSection(index);
+        }
+      },
+      { rootMargin: "-42% 0px -42% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   const lenisRef = useRef<Lenis | null>(null);
@@ -91,8 +119,15 @@ function App() {
     setIsDark(!isDark);
   };
 
+  const palette = isDark ? backgroundPalettes.dark : backgroundPalettes.light;
+  const backgroundColor = palette[activeSection % palette.length];
+
   return (
-    <div className={`bg-[#fff0e5] dark:bg-[#050505] text-gray-900 dark:text-white min-h-screen font-body max-w-[100vw] overflow-x-clip ${loading ? "h-screen overflow-hidden" : ""}`}>
+    <motion.div
+      className={`text-gray-900 dark:text-white min-h-screen font-body max-w-[100vw] overflow-x-clip ${loading ? "h-screen overflow-hidden" : ""}`}
+      animate={{ backgroundColor }}
+      transition={{ backgroundColor: { duration: 1.1, ease: "easeInOut" } }}
+    >
       <AnimatePresence mode="wait">
         {loading && <Intro key="intro" />}
       </AnimatePresence>
@@ -105,7 +140,7 @@ function App() {
         <Expertise />
         <Contact isDark={isDark} />
       </main>
-    </div>
+    </motion.div>
   );
 }
 
