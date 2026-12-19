@@ -41,5 +41,16 @@ export interface MagicBentoProps {
   style?: CSSProperties;
 }
 
+export interface MagicBentoEffectProps {
+  theme?: "dark" | "light";
+  glowColor?: string;
+  spotlightRadius?: number;
+  enableBorderGlow?: boolean;
+  enableSpotlight?: boolean;
+  clickEffect?: boolean;
+}
+
+export const MagicBentoEffect: FC<MagicBentoEffectProps>;
+
 declare const MagicBento: FC<MagicBentoProps>;
 export default MagicBento;
