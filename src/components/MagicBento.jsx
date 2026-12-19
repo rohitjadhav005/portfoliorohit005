@@ -466,6 +466,74 @@ const finite = animation => {
 
 const nameOf = animation => animation.animationName || '';
 
+// Adds the MagicBento lighting to an existing card without changing its layout.
+export const MagicBentoEffect = ({
+  theme = 'dark',
+  glowColor,
+  spotlightRadius = 300,
+  enableBorderGlow = true,
+  enableSpotlight = true,
+  clickEffect = true
+}) => {
+  const effectRef = useRef(null);
+
+  useEffect(() => {
+    const effect = effectRef.current;
+    const card = effect?.parentElement;
+    if (!effect || !card) return;
+
+    const move = event => {
+      const rect = card.getBoundingClientRect();
+      effect.style.setProperty('--mb-x', `${event.clientX - rect.left}px`);
+      effect.style.setProperty('--mb-y', `${event.clientY - rect.top}px`);
+      effect.style.setProperty('--mb-hot', enableSpotlight ? '1' : '0');
+      effect.style.setProperty('--mb-near', enableBorderGlow ? '1' : '0');
+    };
+    const leave = () => {
+      effect.style.setProperty('--mb-hot', '0');
+      effect.style.setProperty('--mb-near', '0');
+    };
+    const press = event => {
+      if (!clickEffect) return;
+      const rect = card.getBoundingClientRect();
+      effect.style.setProperty('--mb-wx', `${event.clientX - rect.left}px`);
+      effect.style.setProperty('--mb-wy', `${event.clientY - rect.top}px`);
+      effect.style.setProperty('--mb-wr', `${Math.hypot(rect.width, rect.height)}px`);
+      effect.style.setProperty('--mb-wa', '0.8');
+      window.setTimeout(() => effect.style.setProperty('--mb-wa', '0'), 900);
+    };
+
+    card.addEventListener('pointermove', move);
+    card.addEventListener('pointerleave', leave);
+    card.addEventListener('pointerdown', press);
+    return () => {
+      card.removeEventListener('pointermove', move);
+      card.removeEventListener('pointerleave', leave);
+      card.removeEventListener('pointerdown', press);
+    };
+  }, [enableBorderGlow, enableSpotlight, clickEffect]);
+
+  const palette = theme === 'light' ? 'light' : 'dark';
+  const glow = parseRgb(glowColor) ?? INK[palette];
+  return (
+    <div
+      ref={effectRef}
+      className="magic-bento__card-effects"
+      aria-hidden="true"
+      style={vars({
+        ...THEMES[palette],
+        '--mb-glow-rgb': glow.join(', '),
+        '--mb-spot-size': `${Math.max(40, spotlightRadius)}px`,
+        '--mb-border-size': `${Math.round(Math.max(40, spotlightRadius) * 0.75)}px`
+      })}
+    >
+      {enableSpotlight && <span className="magic-bento__light" />}
+      <span className="magic-bento__rim" />
+      {enableBorderGlow && <span className="magic-bento__border" />}
+    </div>
+  );
+};
+
 const MagicBento = ({
   items = DEFAULT_ITEMS,
   columns = 4,
