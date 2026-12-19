@@ -140,9 +140,9 @@ function App() {
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
       <main>
         <Hero />
-        <About />
-        <Projects />
-        <Expertise />
+        <About isDark={isDark} />
+        <Projects isDark={isDark} />
+        <Expertise isDark={isDark} />
         <Contact isDark={isDark} />
       </main>
     </motion.div>
