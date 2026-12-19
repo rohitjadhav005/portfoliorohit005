@@ -2,6 +2,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 import { PaperPlaneTilt, X, GithubLogo, LinkedinLogo, CheckCircle, Envelope } from "@phosphor-icons/react";
 import FoldSend from "./FoldSend";
+import MagicBento from "./MagicBento";
 
 const Contact = ({ isDark }: { isDark: boolean }) => {
   const [isFormVisible, setIsFormVisible] = useState(false);
@@ -80,23 +81,42 @@ const Contact = ({ isDark }: { isDark: boolean }) => {
               viewport={{ once: true }}
               transition={{ duration: 0.25 }}
             >
-              <motion.button
-                onClick={() => setIsFormVisible(true)}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.96 }}
-                className="relative z-10 px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold font-outfit text-lg rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_30px_rgba(255,255,255,0.12)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.25)] dark:hover:shadow-[0_15px_40px_rgba(255,255,255,0.25)] transition-shadow flex items-center gap-3 cursor-pointer group"
-              >
-                <motion.div
-                  animate={isHovered ? { x: 3, y: -3, rotate: 12 } : { x: 0, y: 0, rotate: 0 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="flex items-center justify-center shrink-0"
-                >
-                  <PaperPlaneTilt weight="bold" className="text-2xl" />
-                </motion.div>
-                <span>Send me a message</span>
-              </motion.button>
+              <MagicBento
+                items={[{
+                  id: "contact-open",
+                  content: (
+                    <motion.button
+                      onClick={() => setIsFormVisible(true)}
+                      onMouseEnter={() => setIsHovered(true)}
+                      onMouseLeave={() => setIsHovered(false)}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.96 }}
+                      className="flex items-center gap-3 rounded-full bg-gray-900 px-8 py-4 font-outfit text-lg font-bold text-white shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-shadow hover:shadow-[0_15px_40px_rgba(0,0,0,0.25)] dark:bg-white dark:text-gray-900 dark:shadow-[0_10px_30px_rgba(255,255,255,0.12)] dark:hover:shadow-[0_15px_40px_rgba(255,255,255,0.25)]"
+                    >
+                      <motion.span
+                        animate={isHovered ? { x: 3, y: -3, rotate: 12 } : { x: 0, y: 0, rotate: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="flex shrink-0 items-center justify-center"
+                      >
+                        <PaperPlaneTilt weight="bold" className="text-2xl" />
+                      </motion.span>
+                      <span>Send me a message</span>
+                    </motion.button>
+                  ),
+                }]}
+                columns={1}
+                rowHeight={112}
+                gap={0}
+                radius={30}
+                theme={isDark ? "dark" : "light"}
+                glowColor={isDark ? "#b9a5ff" : "#6654d9"}
+                enableBorderGlow
+                enableSpotlight
+                spotlightRadius={260}
+                clickEffect
+                intro={false}
+                style={{ width: "min(100%, 340px)", margin: "0 auto" }}
+              />
             </motion.div>
           ) : (
             <motion.div
@@ -156,7 +176,11 @@ const Contact = ({ isDark }: { isDark: boolean }) => {
                       <textarea id="message" name="message" required rows={4} placeholder="Tell me about your project..." className="w-full bg-white/60 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 rounded-xl px-5 py-4 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600 focus:outline-none focus:border-black/30 dark:focus:border-white/30 focus:ring-1 focus:ring-black/30 dark:focus:ring-white/30 transition-all resize-none"></textarea>
                     </div>
                     <div className="mt-2 flex justify-center">
-                      <FoldSend
+                      <MagicBento
+                        items={[{
+                          id: "contact-submit",
+                          content: (
+                            <FoldSend
                         onBeforeSend={() => {
                           const form = formRef.current;
                           if (!form) return false;
@@ -185,6 +209,21 @@ const Contact = ({ isDark }: { isDark: boolean }) => {
                         flightDuration={570}
                         resetDelay={1700}
                         disabled={false}
+                            />
+                          ),
+                        }]}
+                        columns={1}
+                        rowHeight={104}
+                        gap={0}
+                        radius={30}
+                        theme={isDark ? "dark" : "light"}
+                        glowColor={isDark ? "#8ddfff" : "#287bb8"}
+                        enableBorderGlow
+                        enableSpotlight
+                        spotlightRadius={260}
+                        clickEffect
+                        intro={false}
+                        style={{ width: "min(100%, 340px)", margin: "0 auto" }}
                       />
                     </div>
                   </form>
