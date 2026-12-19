@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { MagicBentoEffect } from "./MagicBento";
 
-const About = () => {
+const About = ({ isDark }: { isDark: boolean }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -82,6 +83,7 @@ const About = () => {
             whileHover={{ scale: 1.02, rotateY: 2, rotateX: -2, z: 20 }}
             className="md:col-span-2 relative z-10 preserve-3d backface-hidden transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md rounded-[24px] p-8 border border-black/10 dark:border-white/10 transition-colors duration-300 hover:bg-white dark:hover:bg-[#232323]/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#b9a5ff" : "#6654d9"} />
             <i className="ph ph-user-focus text-4xl text-gray-900 dark:text-white mb-6"></i>
             <h3 className="text-2xl font-semibold mb-4 font-outfit text-gray-900 dark:text-white">Who I Am</h3>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -102,6 +104,7 @@ const About = () => {
             whileHover={{ scale: 1.05, rotateY: -5, rotateX: 5, z: 30 }}
             className="md:col-span-1 relative z-20 preserve-3d backface-hidden transform-gpu bg-black/5 dark:bg-white/5 backdrop-blur-sm md:backdrop-blur-md rounded-[24px] p-8 border border-black/10 dark:border-white/10 transition-shadow duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_8px_32px_rgba(255,255,255,0.1)] flex flex-col justify-center items-center text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#b9a5ff" : "#6654d9"} />
             <h2 className="text-[3.5rem] font-bold font-outfit text-gray-900 dark:text-white mb-2">AI</h2>
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300 uppercase tracking-widest">& Data Science<br />Student</p>
           </motion.div>
@@ -117,6 +120,7 @@ const About = () => {
             whileHover={{ scale: 1.05, rotateY: 5, rotateX: 5, z: 30 }}
             className="md:col-span-1 relative z-30 preserve-3d backface-hidden transform-gpu bg-black/5 dark:bg-white/5 backdrop-blur-sm md:backdrop-blur-md rounded-[24px] p-8 border border-black/10 dark:border-white/10 transition-shadow duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_8px_32px_rgba(255,255,255,0.1)] flex flex-col justify-center items-center text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#b9a5ff" : "#6654d9"} />
             <h2 className="text-[3.5rem] font-bold font-outfit text-gray-900 dark:text-white mb-2">ML</h2>
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300 uppercase tracking-widest">& Full Stack<br />Engineer</p>
           </motion.div>
@@ -132,6 +136,7 @@ const About = () => {
             whileHover={{ scale: 1.02, rotateY: -2, rotateX: -2, z: 20 }}
             className="md:col-span-2 relative z-40 preserve-3d backface-hidden transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md rounded-[24px] p-8 border border-black/10 dark:border-white/10 transition-colors duration-300 hover:bg-white dark:hover:bg-[#232323]/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#b9a5ff" : "#6654d9"} />
             <i className="ph ph-lightbulb text-4xl text-gray-900 dark:text-white mb-6"></i>
             <h3 className="text-2xl font-semibold mb-4 font-outfit text-gray-900 dark:text-white">My Philosophy</h3>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
