@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { MagicBentoEffect } from "./MagicBento";
 
-const Expertise = () => {
+const Expertise = ({ isDark }: { isDark: boolean }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -83,8 +84,9 @@ const Expertise = () => {
             variants={leftCategoryVariants}
             style={{ rotateX, rotateY: rotateY1 }}
             whileHover={{ scale: 1.02, rotateY: 5, z: 20 }}
-            className="transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-xl"
+            className="relative transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-xl"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfc2" : "#238d6c"} />
             <h3 className="text-xl font-semibold font-outfit mb-6 pb-4 border-b border-black/10 dark:border-white/10 text-gray-900 dark:text-white">Data Science &amp; ML</h3>
             <div className="flex flex-wrap gap-3">
               <motion.div variants={itemVariants} className={skillChipClass}>
@@ -107,8 +109,9 @@ const Expertise = () => {
             variants={centerCategoryVariants}
             style={{ rotateX, rotateY: rotateY2 }}
             whileHover={{ scale: 1.02, rotateY: 5, z: 20 }}
-            className="transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-xl"
+            className="relative transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-xl"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfc2" : "#238d6c"} />
             <h3 className="text-xl font-semibold font-outfit mb-6 pb-4 border-b border-black/10 dark:border-white/10 text-gray-900 dark:text-white">Backend &amp; APIs</h3>
             <div className="flex flex-wrap gap-3">
               <motion.div variants={itemVariants} className={skillChipClass}>
@@ -131,8 +134,9 @@ const Expertise = () => {
             variants={rightCategoryVariants}
             style={{ rotateX, rotateY: rotateY1 }}
             whileHover={{ scale: 1.02, rotateY: 5, z: 20 }}
-            className="transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-xl"
+            className="relative transform-gpu bg-white/95 dark:bg-[#191919]/95 md:bg-white/80 md:dark:bg-[#191919]/60 backdrop-blur-sm md:backdrop-blur-md border border-black/10 dark:border-white/10 rounded-[20px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-xl"
           >
+            <MagicBentoEffect theme={isDark ? "dark" : "light"} glowColor={isDark ? "#8ddfc2" : "#238d6c"} />
             <h3 className="text-xl font-semibold font-outfit mb-6 pb-4 border-b border-black/10 dark:border-white/10 text-gray-900 dark:text-white">Frontend &amp; Tools</h3>
             <div className="flex flex-wrap gap-3">
               <motion.div variants={itemVariants} className={skillChipClass}>
